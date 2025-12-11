@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/qfnu_leaver
+    username: root
+    password: 1026
+qfnu-leaver:
+  secret: plague-qfnu-leaver-secret-key-2025
+  QR-code-website: http://localhost:5173/verify

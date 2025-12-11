@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: qfnu-leaver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:sql/init.sql
+      encoding: UTF-8
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+qfnu-leaver:
+  secret: ${QFNU_LEAVER_SECRET}
+  expiration: 1d
+  QR-code-website: ${QR_CODE_WEBSITE:https://qfnu-leaver.plaguew.site/verify}
+
+server:
+  port: 8081

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="io.github.plaguewzk.qfnuleaver.mapper.DataMapper">
+
+    <insert id="insertData">
+        INSERT INTO data(id, name, stu_id, type, is_leave, reason, description, destination, start_time, end_time,
+                         class_period, state, teacher)
+        VALUES (#{id}, #{name}, #{stuId}, #{type}, #{isLeave}, #{reason}, #{description}, #{destination}, #{startTime},
+                #{endTime},
+                #{classPeriod}, #{state}, #{teacher})
+    </insert>
+    <select id="getDataById" resultType="io.github.plaguewzk.qfnuleaver.pojo.Data">
+        SELECT id, time, name, stu_id, type, is_leave, reason, description, destination, start_time,
+               end_time, class_period, state, teacher FROM data WHERE id = #{id}
+    </select>
+    <select id="getDataByStuId" resultType="io.github.plaguewzk.qfnuleaver.pojo.Data">
+        SELECT data.* FROM user JOIN data ON user.id = data.stu_id WHERE user.id = #{stuId} ORDER BY time DESC
+    </select>
+</mapper>
