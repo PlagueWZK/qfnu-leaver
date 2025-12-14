@@ -1,7 +1,7 @@
 package io.github.plaguewzk.qfnuleaver.configuration;
 
+import io.github.plaguewzk.qfnuleaver.interceptor.AuthInterceptor;
 import io.github.plaguewzk.qfnuleaver.interceptor.LimitInterceptor;
-import io.github.plaguewzk.qfnuleaver.interceptor.LoginInterceptor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,23 +19,22 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 @RequiredArgsConstructor
 public class WebConfiguration implements WebMvcConfigurer {
-    private final LoginInterceptor loginInterceptor;
+    private final AuthInterceptor authInterceptor;
     private final LimitInterceptor limitInterceptor;
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(loginInterceptor)
+        registry.addInterceptor(limitInterceptor)
+                .addPathPatterns("/**");
+
+        registry.addInterceptor(authInterceptor)
                 .addPathPatterns("/**")
                 .excludePathPatterns(
                         "/api/auth/login",
                         "/api/auth/register",
                         "/error",
-                        "/api/getInfo/*"
+                        "/api/info/*"
                 );
-
-        registry.addInterceptor(limitInterceptor)
-                .addPathPatterns("/api/auth/register")
-                .addPathPatterns("/api/generate/*");
     }
 
     @Override

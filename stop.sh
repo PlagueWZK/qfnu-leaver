@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # ================= 配置区 =================
-APP_NAME="target/qfnu-leaver-0.1.3.jar"
+APP_NAME="target/qfnu-leaver-0.1.4.jar"
 PID_FILE="app.pid"
 
 # ================= 停止逻辑 =================
