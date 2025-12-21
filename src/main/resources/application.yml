@@ -1,3 +1,4 @@
+#file: noinspection SpellCheckingInspection
 spring:
   application:
     name: qfnu-leaver
@@ -14,6 +15,24 @@ mybatis:
   mapper-locations: classpath:mapper/*.xml
   configuration:
     map-underscore-to-camel-case: true
+
+logging:
+  level:
+    root: info # 系统默认 info
+    io.github.plaguewzk.qfnuleaver: debug
+    io.github.plaguewzk.qfnuleaver.mapper: trace
+
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} %5p ${PID:- } --- [%15.15t] %-40.40logger{39} : %m%n%wEx"
+
+  file:
+    name: log/qfnu-leaver.log # 日志文件保存位置
+
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB      # 每个文件最大10MB
+      max-history: 30          # 保留最近30天的日志
+      file-name-pattern: "${LOG_FILE}.%d{yyyy-MM-dd}.%i.gz" # 压缩旧日志
 
 qfnu-leaver:
   secret: ${QFNU_LEAVER_SECRET}

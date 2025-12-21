@@ -1,4 +1,4 @@
-package io.github.plaguewzk.qfnuleaver.exception.exceptions;
+package io.github.plaguewzk.qfnuleaver.annotation.exception;
 
 public class TooManyRequestException extends RuntimeException {
     public TooManyRequestException(String message) {

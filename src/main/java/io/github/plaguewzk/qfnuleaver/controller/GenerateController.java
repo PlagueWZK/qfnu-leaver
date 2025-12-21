@@ -24,7 +24,7 @@ public class GenerateController {
     private final GenerateService generateService;
     @PostMapping("/upload")
     public Result upload(@RequestBody Data data) {
-        log.info("上传数据{}", data);
+        log.debug("上传数据{}", data);
         String qrCodeUrl = generateService.generateQrCode(data);
         return Result.success(qrCodeUrl);
     }

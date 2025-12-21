@@ -22,14 +22,14 @@ public class AuthController {
 
     @PostMapping("/register")
     public Result register(@RequestBody User user){
-        log.info("用户注册{}", user);
+        log.debug("用户注册{}", user);
         userService.register(user);
         return Result.success();
     }
 
     @PostMapping("/login")
     public Result login(@RequestBody User user){
-        log.info("用户登录{}", user);
+        log.debug("用户登录{}", user);
         String token = userService.login(user);
         return Result.success(token);
     }

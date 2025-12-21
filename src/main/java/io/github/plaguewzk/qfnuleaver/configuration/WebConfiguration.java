@@ -33,7 +33,7 @@ public class WebConfiguration implements WebMvcConfigurer {
                         "/api/auth/login",
                         "/api/auth/register",
                         "/error",
-                        "/api/info/*"
+                        "/api/info/verify/*"
                 );
     }
 

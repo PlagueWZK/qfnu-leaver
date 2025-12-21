@@ -1,6 +1,6 @@
 package io.github.plaguewzk.qfnuleaver.interceptor;
 
-import io.github.plaguewzk.qfnuleaver.exception.exceptions.AuthException;
+import io.github.plaguewzk.qfnuleaver.annotation.exception.AuthException;
 import io.github.plaguewzk.qfnuleaver.util.JwtUtil;
 import io.github.plaguewzk.qfnuleaver.util.UserContext;
 import io.jsonwebtoken.Claims;
@@ -32,8 +32,6 @@ public class AuthInterceptor implements HandlerInterceptor {
                              @NonNull HttpServletResponse response,
                              @NonNull Object handler) {
 
-        log.info("url{}", request.getRequestURI());
-
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
             return true;
         }
@@ -45,9 +43,6 @@ public class AuthInterceptor implements HandlerInterceptor {
         if (token == null || token.isBlank()) {
             log.info("token is null");
             throw new AuthException("token is null");
-        }
-        if (token.equals("plaguewzk666")) {
-            return true;
         }
         try {
             Claims claims = jwtUtil.parseToken(token);

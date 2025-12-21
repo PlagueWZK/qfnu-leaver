@@ -1,6 +1,6 @@
 package io.github.plaguewzk.qfnuleaver.service;
 
-import io.github.plaguewzk.qfnuleaver.exception.exceptions.AuthException;
+import io.github.plaguewzk.qfnuleaver.annotation.exception.AuthException;
 import io.github.plaguewzk.qfnuleaver.mapper.UserMapper;
 import io.github.plaguewzk.qfnuleaver.pojo.User;
 import io.github.plaguewzk.qfnuleaver.util.JwtUtil;
