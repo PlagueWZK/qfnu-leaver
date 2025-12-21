@@ -9,6 +9,11 @@
                 #{endTime},
                 #{classPeriod}, #{state}, #{teacher})
     </insert>
+    <delete id="deleteDataById">
+        DELETE
+        FROM data
+        WHERE id = #{id}
+    </delete>
     <select id="getDataById" resultType="io.github.plaguewzk.qfnuleaver.pojo.Data">
         SELECT id, time, name, stu_id, type, is_leave, reason, description, destination, start_time,
                end_time, class_period, state, teacher FROM data WHERE id = #{id}

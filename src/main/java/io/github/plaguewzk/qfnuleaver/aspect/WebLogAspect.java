@@ -37,22 +37,18 @@ public class WebLogAspect {
 
     @Around("controllerPointcut() || httpLogPointcut()")
     public Object logAround(ProceedingJoinPoint joinPoint) throws Throwable {
+        log.info("==========请求开始========");
         long startTime = System.currentTimeMillis();
-
         ServletRequestAttributes requestAttributes = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes());
         HttpServletRequest request = Objects.requireNonNull(requestAttributes).getRequest();
         String safeArgs = filterArgs(joinPoint.getArgs());
-
         log.info("URL          : {}", request.getRequestURL().toString());
         log.info("HTTP Method  : {}", request.getMethod());
         log.info("IP           : {}", request.getRemoteAddr());
         log.info("Class Method : {}.{}", joinPoint.getSignature().getDeclaringTypeName(), joinPoint.getSignature().getName());
         log.info("Request Args : {}", safeArgs);
-
         Object proceed = joinPoint.proceed();
-
         log.info("Response     : {}", proceed != null ? "Success (Content Hidden)" : "Null");
-
         log.info("TIME COST: {}", System.currentTimeMillis() - startTime);
         log.info("==========请求结束========");
         return proceed;

@@ -1,7 +1,7 @@
 package io.github.plaguewzk.qfnuleaver.annotation;
 
 import io.github.plaguewzk.qfnuleaver.annotation.exception.AuthException;
-import io.github.plaguewzk.qfnuleaver.annotation.exception.NoSuchUserException;
+import io.github.plaguewzk.qfnuleaver.annotation.exception.NotFoundException;
 import io.github.plaguewzk.qfnuleaver.annotation.exception.TooManyRequestException;
 import io.github.plaguewzk.qfnuleaver.pojo.Result;
 import io.github.plaguewzk.qfnuleaver.util.IpUtil;
@@ -42,12 +42,12 @@ public class GlobalExceptionHandler {
                 .body(Result.error(401, e.getMessage()));
     }
 
-    @ExceptionHandler(NoSuchUserException.class)
-    public ResponseEntity<Result> handleNoSuchUser(NoSuchUserException e, HttpServletRequest request) {
-        log.warn("用户不存在 [{}]: {}", request.getRequestURI(), e.getMessage());
+    @ExceptionHandler(NotFoundException.class)
+    public ResponseEntity<Result> handleNoSuchUser(NotFoundException e, HttpServletRequest request) {
+        log.warn("请求实体不存在 [{}]: {}", request.getRequestURI(), e.getMessage());
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
-                .body(Result.error(400, e.getMessage()));
+                .body(Result.error(404, e.getMessage()));
     }
 
     @ExceptionHandler(TooManyRequestException.class)

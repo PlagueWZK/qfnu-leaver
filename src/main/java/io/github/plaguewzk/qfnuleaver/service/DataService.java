@@ -2,6 +2,7 @@ package io.github.plaguewzk.qfnuleaver.service;
 
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import io.github.plaguewzk.qfnuleaver.annotation.exception.NotFoundException;
 import io.github.plaguewzk.qfnuleaver.mapper.DataMapper;
 import io.github.plaguewzk.qfnuleaver.pojo.Data;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +24,15 @@ public class DataService {
     private final DataMapper dataMapper;
 
     public Data getDataById(String id) {
-        return dataMapper.getDataById(id);
+        Data dataById = dataMapper.getDataById(id);
+        if (dataById == null) {
+            throw new NotFoundException("数据不存在");
+        }
+        return dataById;
+    }
+
+    public void deleteDataById(String id) {
+        dataMapper.deleteDataById(id);
     }
 
     public List<Data> getDataByStuId(String stuId) {

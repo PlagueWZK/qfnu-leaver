@@ -32,6 +32,13 @@ public class GetInfoController {
         return Result.success(dataById);
     }
 
+    @GetMapping("/getDataById/{id}")
+    public Result getDataById(@PathVariable String id) {
+        log.debug("获取数据{}", id);
+        Data data = dataService.getDataById(id);
+        return Result.success(data);
+    }
+
     @GetMapping
     public Result getLocalUserInfo() {
         log.debug("获取用户信息");

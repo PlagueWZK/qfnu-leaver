@@ -16,4 +16,5 @@ public interface DataMapper {
     void insertData(Data data);
     Data getDataById(String id);
     List<Data> getDataByStuId(String stuId);
+    void deleteDataById(String id);
 }
