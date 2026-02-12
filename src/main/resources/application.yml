@@ -8,7 +8,7 @@ spring:
       schema-locations: classpath:sql/init.sql
       encoding: UTF-8
   datasource:
-    url: ${DB_URL}
+    url: jdbc:mysql://${DB_HOST}:3306/qfnu_leaver?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
 mybatis:
@@ -40,4 +40,4 @@ qfnu-leaver:
   QR-code-website: ${QR_CODE_WEBSITE:https://qfnu-leaver.plaguew.site/verify}
 
 server:
-  port: 8081
+  port: 8080

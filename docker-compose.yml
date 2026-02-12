@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  qfnu-leaver-backend:
+    build: .
+    container_name: qfnu-leaver-backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./log:/app/log
+      - /etc/localtime:/etc/localtime:ro
+    environment:
+      - DB_HOST=192.168.10.100
+      - DB_USERNAME=qfnu_leaver
+      - DB_PASSWORD=wABcjGFJdyz6JMWS
+      - QFNU_LEAVER_SECRET=qfnu-leaver-plaguewzk_super_secret_key_2026
+    restart: always
