@@ -11,6 +11,6 @@ services:
     environment:
       - DB_HOST=192.168.10.100
       - DB_USERNAME=qfnu_leaver
-      - DB_PASSWORD=wABcjGFJdyz6JMWS
+      - DB_PASSWORD=dc2TZmTeFBmXW3Dk
       - QFNU_LEAVER_SECRET=qfnu-leaver-plaguewzk_super_secret_key_2026
     restart: always

@@ -6,3 +6,5 @@ spring:
 qfnu-leaver:
   secret: plague-qfnu-leaver-secret-key-2025
   QR-code-website: http://localhost:5173/verify
+server:
+  port: 8080
