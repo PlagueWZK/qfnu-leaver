@@ -9,4 +9,4 @@ COPY target/qfnu-leaver-*.jar qfnu-leaver.jar
 EXPOSE 8080
 
 # 启动命令：这里指定使用 prod 配置
-ENTRYPOINT ["java", "-Xms512m", "-Xmx512m", "-jar", "qfnu-leaver.jar", "--spring.profiles.active=prod"]
+ENTRYPOINT ["java", "-Xmx512m", "-jar", "qfnu-leaver.jar", "--spring.profiles.active=prod"]

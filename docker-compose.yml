@@ -13,4 +13,5 @@ services:
       - DB_USERNAME=qfnu_leaver
       - DB_PASSWORD=dc2TZmTeFBmXW3Dk
       - QFNU_LEAVER_SECRET=qfnu-leaver-plaguewzk_super_secret_key_2026
+      - QR_CODE_WEBSITE=https://xuegong-qfnu-edu-cn-8080-leave-findbyid.plaguew.site
     restart: always

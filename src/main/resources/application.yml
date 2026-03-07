@@ -37,7 +37,7 @@ logging:
 qfnu-leaver:
   secret: ${QFNU_LEAVER_SECRET}
   expiration: 1d
-  QR-code-website: ${QR_CODE_WEBSITE:https://qfnu-leaver.plaguew.site/verify}
+  QR-code-website: ${QR_CODE_WEBSITE:https://xuegong-qfnu-edu-cn-8080-leave-findbyid.plaguew.site}
 
 server:
   port: 8080
