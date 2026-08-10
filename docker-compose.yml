@@ -1,4 +1,5 @@
 version: '3.8'
+
 services:
   qfnu-leaver-backend:
     build: .
@@ -9,9 +10,9 @@ services:
       - ./log:/app/log
       - /etc/localtime:/etc/localtime:ro
     environment:
-      - DB_HOST=192.168.10.100
-      - DB_USERNAME=qfnu_leaver
-      - DB_PASSWORD=dc2TZmTeFBmXW3Dk
-      - QFNU_LEAVER_SECRET=qfnu-leaver-plaguewzk_super_secret_key_2026
-      - QR_CODE_WEBSITE=https://xuegong-qfnu-edu-cn-8080-leave-findbyid.plaguew.site
+      - DB_HOST=${DB_HOST:-127.0.0.1}
+      - DB_USERNAME=${DB_USERNAME:-root}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - QFNU_LEAVER_SECRET=${QFNU_LEAVER_SECRET}
+      - QR_CODE_WEBSITE=${QR_CODE_WEBSITE}
     restart: always
